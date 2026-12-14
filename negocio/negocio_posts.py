@@ -58,7 +58,7 @@ def post_posts(userId, title, body):
     respuesta = requests.post(posts_url,json=post)
 
     if _respuesta_exitosa(respuesta):
-        print('Publicación creada con éxito:')
+        print('Publicación creada con éxito (simulada; no queda guardada):')
         if respuesta.content:
             print(f'Info de la publicación: {respuesta.json()}')
     else:
@@ -74,7 +74,7 @@ def update_post(post_id, user_id, title, body):
     respuesta = requests.put(f'{posts_url}/{post_id}', json=post)
 
     if _respuesta_exitosa(respuesta):
-        print('Publicación actualizada con éxito:')
+        print('Publicación actualizada con éxito (simulada; no queda guardada):')
         if respuesta.content:
             print(f'Info de la publicación: {respuesta.json()}')
     else:
@@ -85,7 +85,10 @@ def delete_post(post_id):
     respuesta = requests.delete(f'{posts_url}/{post_id}')
 
     if _respuesta_exitosa(respuesta):
-        print(f'Publicación {post_id} eliminada con éxito.')
+        print(
+            f'Publicación {post_id} eliminada con éxito '
+            '(simulada; no queda guardada).'
+        )
     else:
         print('No se pudo eliminar la publicación.')
 
